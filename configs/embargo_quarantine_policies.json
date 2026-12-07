@@ -1,0 +1,65 @@
+{
+  "initial_version": 1,
+  "operator_id": "vet-dispatch-lead",
+  "varroa_quarantine_regions": [
+    "CN-GD-11",
+    "CN-HN-14"
+  ],
+  "varroa_mite_load_threshold_pct": 2.0,
+  "heatwave_embargo_regions": [
+    "CN-CQ-08",
+    "CN-GD-11"
+  ],
+  "heatwave_max_ambient_c": 36.0,
+  "max_queen_age_days": 45,
+  "max_transit_hours": 72.0,
+  "rule_precedence": {
+    "varroa_quarantine": 100,
+    "heatwave_embargo": 80,
+    "queen_age_limit": 60,
+    "transit_duration_cap": 40,
+    "default_clearance": 0
+  },
+  "active_rules": [
+    {
+      "rule_id": "RULE-VARROA-ZONE-01",
+      "rule_type": "varroa_quarantine",
+      "priority": 100,
+      "regions": ["CN-GD-11", "CN-HN-14"],
+      "threshold_value": 2.0,
+      "effective_start_utc": "2026-01-01T00:00:00Z",
+      "effective_end_utc": "2027-01-01T00:00:00Z",
+      "description": "Block live queen shipment from or to varroa-mite quarantine zones or lots exceeding 2.0% mite load"
+    },
+    {
+      "rule_id": "RULE-HEATWAVE-02",
+      "rule_type": "heatwave_embargo",
+      "priority": 80,
+      "regions": ["CN-CQ-08", "CN-GD-11"],
+      "threshold_value": 36.0,
+      "effective_start_utc": "2026-01-01T00:00:00Z",
+      "effective_end_utc": "2027-01-01T00:00:00Z",
+      "description": "Block live queen cage transit when corridor or destination ambient temperature meets or exceeds thermal limit"
+    },
+    {
+      "rule_id": "RULE-QUEEN-AGE-03",
+      "rule_type": "queen_age_limit",
+      "priority": 60,
+      "regions": [],
+      "threshold_value": 45.0,
+      "effective_start_utc": "2026-01-01T00:00:00Z",
+      "effective_end_utc": "2027-01-01T00:00:00Z",
+      "description": "Block post-mating queens older than 45 days in small mailing cages"
+    },
+    {
+      "rule_id": "RULE-TRANSIT-CAP-04",
+      "rule_type": "transit_duration_cap",
+      "priority": 40,
+      "regions": [],
+      "threshold_value": 72.0,
+      "effective_start_utc": "2026-01-01T00:00:00Z",
+      "effective_end_utc": "2027-01-01T00:00:00Z",
+      "description": "Block queen shipment if estimated transit duration exceeds 72 hours"
+    }
+  ]
+}

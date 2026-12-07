@@ -1,0 +1,17 @@
+services:
+  queen-bee-recall:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      QBR_HOST: "0.0.0.0"
+      QBR_PORT: "8000"
+      QBR_DB_PATH: "/app/data/queen_bee_recall.sqlite3"
+    ports:
+      - "19211:8000"
+    volumes:
+      - qbr_recall_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  qbr_recall_data:

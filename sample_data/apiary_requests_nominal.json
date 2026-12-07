@@ -1,0 +1,28 @@
+[
+  {
+    "request_id": "REQ-NOM-2026-01",
+    "apiary_name": "Songhua River Cooperative",
+    "destination_region": "CN-JL-04",
+    "subspecies": "carniolan",
+    "mating_line": "instrumental_insemination",
+    "trait_query": "carniolan vsh hygienic varroa winter alpine docile",
+    "target_climate_vector": [0.45, 0.62, 0.85, 0.80],
+    "forecast_ambient_c": 24.5,
+    "target_queens": 10,
+    "max_transit_hours": 48.0,
+    "request_time_utc": "2026-05-12T08:30:00+08:00"
+  },
+  {
+    "request_id": "REQ-NOM-2026-02",
+    "apiary_name": "Qiantang Basin Apiary",
+    "destination_region": "CN-ZJ-09",
+    "subspecies": "italian",
+    "mating_line": "island_isolated",
+    "trait_query": "italian royal jelly hygienic brood comb nectar docile",
+    "target_climate_vector": [0.70, 0.80, 0.88, 0.25],
+    "forecast_ambient_c": 28.0,
+    "target_queens": 12,
+    "max_transit_hours": 40.0,
+    "request_time_utc": "2026-05-14T10:00:00Z"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "request_id": "REQ-DEG-HEAT-VARROA",
+    "apiary_name": "Lingnan Dual Embargo Apiary",
+    "destination_region": "CN-GD-11",
+    "subspecies": "italian",
+    "mating_line": "mountain_open",
+    "trait_query": "italian heat resilient nectar brood varroa",
+    "target_climate_vector": [0.88, 0.85, 0.75, 0.20],
+    "forecast_ambient_c": 38.5,
+    "target_queens": 8,
+    "max_transit_hours": 48.0,
+    "request_time_utc": "2026-07-18T14:00:00+08:00"
+  },
+  {
+    "request_id": "REQ-DEG-OOD-NONAPIARY",
+    "apiary_name": "Unknown Industrial Buyer",
+    "destination_region": "CN-SC-07",
+    "subspecies": "carniolan",
+    "mating_line": "instrumental_insemination",
+    "trait_query": "semiconductor lithography photoresist turbine lubricant",
+    "target_climate_vector": [0.50, 0.50, 0.50, 0.50],
+    "forecast_ambient_c": 25.0,
+    "target_queens": 5,
+    "max_transit_hours": 48.0,
+    "request_time_utc": "2026-05-15T09:00:00Z"
+  },
+  {
+    "request_id": "REQ-DEG-EMPTY-MATCH",
+    "apiary_name": "Subzero Polar Apiary",
+    "destination_region": "CN-HE-05",
+    "subspecies": "buckfast",
+    "mating_line": "island_isolated",
+    "trait_query": "buckfast vsh hygienic varroa",
+    "target_climate_vector": [0.55, 0.58, 0.79, 0.60],
+    "forecast_ambient_c": 22.0,
+    "target_queens": 6,
+    "max_transit_hours": 10.0,
+    "request_time_utc": "2026-05-16T06:00:00Z"
+  }
+]
