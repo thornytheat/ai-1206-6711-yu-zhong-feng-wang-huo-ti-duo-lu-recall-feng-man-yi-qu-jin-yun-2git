@@ -62,3 +62,25 @@ $$\sum_{i} \text{allocated\_cages}_i = \min(\text{target\_queens}, \sum_i \text{
 | `QBR_OOD_QUERY_REJECTED` | `422` | 严格模式下非养蜂领域或高自由能 OOD 查询 |
 | `QBR_PERSISTENCE_READONLY` | `500` | SQLite WAL 目录不可写或原子 JSON 导出失败 |
 | `QBR_CYCLE_DEPENDENCY` | `400` | 策略依赖图或模块依赖图存在环 |
+
+## 5. 冷启动补单试单裁决契约 (`cold_start_trial`)
+
+### 5.1 证据核验
+
+- 谱系证据 `pedigree_evidence` 必须具备 `certificate_id`、`issuer`、`issued_at_utc`、`verification_status="verified"`、连续母系 `lineage_chain`（B 级 ≥2 代、A 级 ≥3 代，`generation g>1` 的 `dam_id` 须等于上一代 `queen_id`），且 `certificate_hash` 与排除哈希字段的规范 JSON SHA-256 重算一致。
+- 抗螨复检 `mite_recheck_evidence` 必须具备 `report_id`、`lab`、`tested_at_utc`、`verified` 状态与有效 `report_hash`；以订单 `request_time_utc` 为锚点的复检年龄 ≤ `mite_recheck_max_age_days=45`；复检螨载 ≤ `mite_recheck_max_load_pct=1.0`；且满足 `vsh_score≥0.60` 或 `hygienic_removal_pct≥80` 或有效抗性证书之一。
+- 任一硬条件不满足即 `REJECTED`，原因码为 `QBR_CS_PEDIGREE_*` / `QBR_CS_MITE_*` / `QBR_CS_RESISTANCE_EVIDENCE_INSUFFICIENT`。
+
+### 5.2 裁决、额度与期限
+
+- 禁运门禁先于证据分级：复用 `mite_zone_gate` 仲裁，命中规则的场为 `EMBARGO_EXCLUDED`（原因码 `QBR_CS_EMBARGO_ZONE` + 原拦截码），不进入放行池、不分配笼位；蜂场区域或目的地区域命中均阻断。
+- 证据全过者按综合分与强度分 `TRIAL_APPROVED` 为 `A`（配额 12 笼/场、期限 21 天）或 `B`（配额 6 笼/场、期限 10 天）；单场上限 `min(等级配额, max_trial_cages_per_yard=20, available_cages)`，订单上限 `max_trial_cages_per_order=60`。
+- 分配满足 $\sum_i allocated_i = \min(target\_queens,\ \sum_i cap_i,\ order\_cap)$，按 `(grade, -evidence_score, lot_id)` 确定性贪心填充，结果对输入排列不变。
+- 结果单 `document_type=COLD_START_TRIAL_SHIPMENT_ORDER` 强制携带 `must_not_treat_as_established_history=true` 与每行 `COLD_START_TRIAL/TRIAL_ONLY` 标签。
+
+### 5.3 幂等与版本追溯
+
+- `cold_trial_orders.order_id` 为主键幂等键；同 `order_id` 同 `payload_hash` 的重试返回当前文档且不新增 `cold_trial_documents` 行与 `cold_trial_cage_reservations` 行；不同载荷返回 `QBR_COLD_TRIAL_IDEMPOTENCY_CONFLICT`（409）。
+- 预留唯一键 `reservation_key = order_id|lot_id`；每单每场至多一条 `RESERVED` 记录。
+- 每次裁决快照当时的禁运策略 `version/config_hash/payload` 与试单策略 `policy_version/trial_rule_hash/policy`；`cold_trial_documents` 以 `(order_id, revision)` 唯一并经 `reissue_of_document_id` 形成链；`reissue` 仅追加忠实修订（`content_hash` 与结论不变），不改动预留。
+- 未知订单查询/重出返回 `QBR_COLD_TRIAL_ORDER_NOT_FOUND`（404）。

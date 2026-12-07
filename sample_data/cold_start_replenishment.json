@@ -1,0 +1,774 @@
+{
+  "batch_id": "CS-REPLENISH-BATCH-20260718",
+  "batch_note": "酷暑禁运挤走主供蜂场后的补单批次：候选池全部为无邮寄历史冷启动场；CS-GD-07/CS-CQ-08/CS-HN-09 位于禁运区，即使证据完整也必须排除。",
+  "orders": [
+    {
+      "order_id": "SUP-CS-20260718-001",
+      "order_type": "cold_start_replenishment",
+      "request_id": "REQ-SUP-CS-20260718-001",
+      "apiary_name": "Songhua River Breeding Cooperative Supplement Intake",
+      "destination_region": "CN-JL-04",
+      "subspecies": "carniolan",
+      "mating_line": "instrumental_insemination",
+      "trait_query": "carniolan vsh hygienic varroa winter alpine docile",
+      "target_climate_vector": [
+        0.45,
+        0.62,
+        0.85,
+        0.8
+      ],
+      "forecast_ambient_c": 34.0,
+      "target_queens": 30,
+      "max_transit_hours": 48.0,
+      "request_time_utc": "2026-07-18T14:00:00Z",
+      "operator": "breeding-recall-intake",
+      "cold_start_yards": [
+        {
+          "lot_id": "CS-JL-01",
+          "yard_id": "YARD-CS-JL-01",
+          "yard_name": "Changbai Cold-Start Alpine Queen Yard",
+          "yard_region": "CN-JL-06",
+          "subspecies": "carniolan",
+          "mating_line": "instrumental_insemination",
+          "trait_tokens": [
+            "carniolan",
+            "vsh",
+            "hygienic",
+            "varroa",
+            "winter",
+            "alpine",
+            "docile"
+          ],
+          "climate_vector": [
+            0.42,
+            0.65,
+            0.88,
+            0.85
+          ],
+          "max_safe_temp_c": 35.5,
+          "yard_ambient_c": 21.5,
+          "queen_age_days": 12,
+          "available_cages": 16,
+          "transit_base_hours": 26.0,
+          "varroa_mite_load_pct": 0.4,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-JL-01-202607",
+            "issuer": "National Bee Breeding Gene Bank (CNBBG)",
+            "issued_at_utc": "2026-07-02T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CBJ-F01",
+                "sire_ref": "DRONE-YARD-CBJ-01",
+                "record_ref": "PED-REC-CBJ-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CBJ-F02",
+                "dam_id": "Q-CBJ-F01",
+                "sire_ref": "II-LAB-JL",
+                "record_ref": "PED-REC-CBJ-F02"
+              },
+              {
+                "generation": 3,
+                "queen_id": "Q-CBJ-F03",
+                "dam_id": "Q-CBJ-F02",
+                "sire_ref": "DRONE-YARD-CBJ-02",
+                "record_ref": "PED-REC-CBJ-F03"
+              },
+              {
+                "generation": 4,
+                "queen_id": "Q-CBJ-F04",
+                "dam_id": "Q-CBJ-F03",
+                "sire_ref": "II-LAB-JL",
+                "record_ref": "PED-REC-CBJ-F04"
+              }
+            ],
+            "certificate_hash": "47f0471cef5a43c194299f6d955fd4d3dcedc3c0c9d107923d78c66d3e6a9080"
+          },
+          "mite_recheck_evidence": {
+            "report_id": "MR-CS-JL-01-20260710",
+            "lab": "Jilin Apicultural Inspection Laboratory (CNAS accredited)",
+            "method": "combined_mite_wash_vsh_hygienic_brood",
+            "sampled_at_utc": "2026-07-09T08:00:00Z",
+            "tested_at_utc": "2026-07-10T10:00:00Z",
+            "verification_status": "verified",
+            "varroa_mite_load_pct": 0.32,
+            "vsh_score": 0.91,
+            "hygienic_removal_pct": 95.0,
+            "retest_round": 2,
+            "report_hash": "sha256:89039dc6d266902775b9bad1555b5185f9dc061cf001041ac9721658fb2226d5"
+          }
+        },
+        {
+          "lot_id": "CS-HE-02",
+          "yard_id": "YARD-CS-HE-02",
+          "yard_name": "Chengde Cold-Start Resistant Buckfast Yard",
+          "yard_region": "CN-HE-05",
+          "subspecies": "buckfast",
+          "mating_line": "island_isolated",
+          "trait_tokens": [
+            "buckfast",
+            "vsh",
+            "hygienic",
+            "varroa",
+            "mite",
+            "swarm",
+            "docile"
+          ],
+          "climate_vector": [
+            0.55,
+            0.58,
+            0.79,
+            0.6
+          ],
+          "max_safe_temp_c": 36.0,
+          "yard_ambient_c": 24.0,
+          "queen_age_days": 19,
+          "available_cages": 14,
+          "transit_base_hours": 22.0,
+          "varroa_mite_load_pct": 0.3,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-HE-02-202606",
+            "issuer": "Hebei Buckfast Breeding Association",
+            "issued_at_utc": "2026-06-20T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CBH-F01",
+                "sire_ref": "ISLAND-DRONE-HE-01",
+                "record_ref": "PED-REC-CBH-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CBH-F02",
+                "dam_id": "Q-CBH-F01",
+                "sire_ref": "ISLAND-DRONE-HE-01",
+                "record_ref": "PED-REC-CBH-F02"
+              },
+              {
+                "generation": 3,
+                "queen_id": "Q-CBH-F03",
+                "dam_id": "Q-CBH-F02",
+                "sire_ref": "CONTROLLED-DYARD-HE-02",
+                "record_ref": "PED-REC-CBH-F03"
+              }
+            ],
+            "certificate_hash": "d10f44c517c9dc34cd2c25d970b17508a00923d9bdbaafc698c2465de75f3462"
+          },
+          "mite_recheck_evidence": {
+            "report_id": "MR-CS-HE-02-20260712",
+            "lab": "Chengde Veterinary Apiculture Lab",
+            "method": "mite_wash_plus_vsh_assay",
+            "sampled_at_utc": "2026-07-11T09:30:00Z",
+            "tested_at_utc": "2026-07-12T15:00:00Z",
+            "verification_status": "verified",
+            "varroa_mite_load_pct": 0.4,
+            "vsh_score": 0.86,
+            "hygienic_removal_pct": 92.0,
+            "retest_round": 1,
+            "report_hash": "sha256:34b3278e4bb2167560684d6dbc9a9a3ab7bb93aac98119681029700c24ba8bcd"
+          }
+        },
+        {
+          "lot_id": "CS-ZJ-03",
+          "yard_id": "YARD-CS-ZJ-03",
+          "yard_name": "Tonglu Cold-Start Royal Jelly Yard",
+          "yard_region": "CN-ZJ-09",
+          "subspecies": "italian",
+          "mating_line": "island_isolated",
+          "trait_tokens": [
+            "italian",
+            "royal",
+            "jelly",
+            "hygienic",
+            "brood",
+            "comb",
+            "docile"
+          ],
+          "climate_vector": [
+            0.72,
+            0.82,
+            0.85,
+            0.22
+          ],
+          "max_safe_temp_c": 37.0,
+          "yard_ambient_c": 27.5,
+          "queen_age_days": 16,
+          "available_cages": 12,
+          "transit_base_hours": 18.0,
+          "varroa_mite_load_pct": 0.7,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-ZJ-03-202607",
+            "issuer": "Zhejiang Royal Jelly Breeding Station",
+            "issued_at_utc": "2026-07-05T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CZJ-F01",
+                "sire_ref": "ISLAND-DRONE-ZJ-09",
+                "record_ref": "PED-REC-CZJ-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CZJ-F02",
+                "dam_id": "Q-CZJ-F01",
+                "sire_ref": "ISLAND-DRONE-ZJ-09",
+                "record_ref": "PED-REC-CZJ-F02"
+              }
+            ],
+            "certificate_hash": "f6ee59bed2d1f86d042d230ae3a798476c599701a4b854311702fc00519e4a8a"
+          },
+          "mite_recheck_evidence": {
+            "report_id": "MR-CS-ZJ-03-20260715",
+            "lab": "Tonglu Bee Product Quality Testing Center",
+            "method": "hygienic_brood_removal_mite_wash",
+            "sampled_at_utc": "2026-07-14T10:00:00Z",
+            "tested_at_utc": "2026-07-15T11:00:00Z",
+            "verification_status": "verified",
+            "varroa_mite_load_pct": 0.62,
+            "hygienic_removal_pct": 86.0,
+            "retest_round": 1,
+            "report_hash": "sha256:ac7b003e45b176ddf4d2cbd9b1e62ce09bd1fa5a91875c309de89bf4804533ac"
+          }
+        },
+        {
+          "lot_id": "CS-XJ-04",
+          "yard_id": "YARD-CS-XJ-04",
+          "yard_name": "Ili Cold-Start Caucasian Station",
+          "yard_region": "CN-XJ-03",
+          "subspecies": "caucasian",
+          "mating_line": "mountain_open",
+          "trait_tokens": [
+            "caucasian",
+            "alpine",
+            "nectar",
+            "winter",
+            "docile",
+            "propolis"
+          ],
+          "climate_vector": [
+            0.48,
+            0.45,
+            0.84,
+            0.78
+          ],
+          "max_safe_temp_c": 35.0,
+          "yard_ambient_c": 21.0,
+          "queen_age_days": 21,
+          "available_cages": 10,
+          "transit_base_hours": 38.0,
+          "varroa_mite_load_pct": 0.6,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-XJ-04-202607",
+            "issuer": "Ili Valley Apiculture Cooperative Registry",
+            "issued_at_utc": "2026-07-01T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CXJ-F01",
+                "sire_ref": "MOUNTAIN-DRONE-XJ-03",
+                "record_ref": "PED-REC-CXJ-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CXJ-F02",
+                "dam_id": "Q-SOME-OTHER-QUEEN",
+                "sire_ref": "MOUNTAIN-DRONE-XJ-03",
+                "record_ref": "PED-REC-CXJ-F02"
+              }
+            ],
+            "certificate_hash": "c053ed7e24647c7aba6d1ae3e5986825d7724019cbccb3050de01e7b5be24238"
+          },
+          "mite_recheck_evidence": {
+            "report_id": "MR-CS-XJ-04-20260713",
+            "lab": "Xinjiang Animal Disease Control Lab",
+            "method": "mite_wash",
+            "tested_at_utc": "2026-07-13T12:00:00Z",
+            "verification_status": "verified",
+            "varroa_mite_load_pct": 0.48,
+            "vsh_score": 0.72,
+            "hygienic_removal_pct": 84.0,
+            "report_hash": "sha256:90f538269063276b70c4874139e4171098b38a1f913280d216265c5941d73cd2"
+          }
+        },
+        {
+          "lot_id": "CS-SC-05",
+          "yard_id": "YARD-CS-SC-05",
+          "yard_name": "Qionglai Cold-Start Nectar Line Yard",
+          "yard_region": "CN-SC-07",
+          "subspecies": "italian",
+          "mating_line": "controlled_drone_yard",
+          "trait_tokens": [
+            "italian",
+            "nectar",
+            "brood",
+            "docile",
+            "pollen"
+          ],
+          "climate_vector": [
+            0.68,
+            0.78,
+            0.92,
+            0.35
+          ],
+          "max_safe_temp_c": 36.5,
+          "yard_ambient_c": 26.5,
+          "queen_age_days": 14,
+          "available_cages": 18,
+          "transit_base_hours": 24.0,
+          "varroa_mite_load_pct": 0.9,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-SC-05-202606",
+            "issuer": "Sichuan Bee Breeding Farm Association",
+            "issued_at_utc": "2026-06-25T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CSC-F01",
+                "sire_ref": "CONTROLLED-DYARD-SC-07",
+                "record_ref": "PED-REC-CSC-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CSC-F02",
+                "dam_id": "Q-CSC-F01",
+                "sire_ref": "CONTROLLED-DYARD-SC-07",
+                "record_ref": "PED-REC-CSC-F02"
+              },
+              {
+                "generation": 3,
+                "queen_id": "Q-CSC-F03",
+                "dam_id": "Q-CSC-F02",
+                "sire_ref": "CONTROLLED-DYARD-SC-07",
+                "record_ref": "PED-REC-CSC-F03"
+              }
+            ],
+            "certificate_hash": "6306cde00fd0766b7457bffef2194b39be720ed5fe7b32cbf0b8ba3313d7a5b5"
+          },
+          "mite_recheck_evidence": {
+            "report_id": "MR-CS-SC-05-20260711",
+            "lab": "Qionglai Veterinary Inspection Station",
+            "method": "mite_wash_vsh_assay",
+            "tested_at_utc": "2026-07-11T09:00:00Z",
+            "verification_status": "verified",
+            "varroa_mite_load_pct": 0.55,
+            "vsh_score": 0.7,
+            "hygienic_removal_pct": 82.0,
+            "report_hash": "sha256:0e3bdfaa04e116cb79fa82cefd65888a5f26d93def5f592cfcf347464297ecd4"
+          }
+        },
+        {
+          "lot_id": "CS-YN-06",
+          "yard_id": "YARD-CS-YN-06",
+          "yard_name": "Honghe Cold-Start Plateau Queen Center",
+          "yard_region": "CN-YN-12",
+          "subspecies": "anatolian",
+          "mating_line": "controlled_drone_yard",
+          "trait_tokens": [
+            "anatolian",
+            "heat",
+            "resilient",
+            "forage",
+            "hygienic",
+            "nectar"
+          ],
+          "climate_vector": [
+            0.78,
+            0.62,
+            0.81,
+            0.54
+          ],
+          "max_safe_temp_c": 38.5,
+          "yard_ambient_c": 28.0,
+          "queen_age_days": 12,
+          "available_cages": 14,
+          "transit_base_hours": 32.0,
+          "varroa_mite_load_pct": 0.8,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-YN-06-202607",
+            "issuer": "Honghe Plateau Queen Center Registry",
+            "issued_at_utc": "2026-07-03T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CYN-F01",
+                "sire_ref": "CONTROLLED-DYARD-YN-12",
+                "record_ref": "PED-REC-CYN-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CYN-F02",
+                "dam_id": "Q-CYN-F01",
+                "sire_ref": "CONTROLLED-DYARD-YN-12",
+                "record_ref": "PED-REC-CYN-F02"
+              }
+            ],
+            "certificate_hash": "cdd274e85cedbfc2eeb021589b3dc1e7a60b2e61cda003571cc0886265276c66"
+          }
+        },
+        {
+          "lot_id": "CS-GD-07",
+          "yard_id": "YARD-CS-GD-07",
+          "yard_name": "Yuebei Quarantine-Zone Cold Yard",
+          "yard_region": "CN-GD-11",
+          "subspecies": "italian",
+          "mating_line": "mountain_open",
+          "trait_tokens": [
+            "italian",
+            "heat",
+            "resilient",
+            "nectar",
+            "brood",
+            "varroa"
+          ],
+          "climate_vector": [
+            0.89,
+            0.88,
+            0.74,
+            0.18
+          ],
+          "max_safe_temp_c": 38.0,
+          "yard_ambient_c": 37.2,
+          "queen_age_days": 20,
+          "available_cages": 20,
+          "transit_base_hours": 26.0,
+          "varroa_mite_load_pct": 3.4,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-GD-07-202607",
+            "issuer": "Guangdong Bee Breeding Gene Bank",
+            "issued_at_utc": "2026-07-01T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CGD-F01",
+                "sire_ref": "CONTROLLED-DYARD-GD-11",
+                "record_ref": "PED-REC-CGD-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CGD-F02",
+                "dam_id": "Q-CGD-F01",
+                "sire_ref": "CONTROLLED-DYARD-GD-11",
+                "record_ref": "PED-REC-CGD-F02"
+              },
+              {
+                "generation": 3,
+                "queen_id": "Q-CGD-F03",
+                "dam_id": "Q-CGD-F02",
+                "sire_ref": "CONTROLLED-DYARD-GD-11",
+                "record_ref": "PED-REC-CGD-F03"
+              }
+            ],
+            "certificate_hash": "52cc5e24dfc2579aa158819592bc06d1ec16b0f637fa649b16a342bd4901b58f"
+          },
+          "mite_recheck_evidence": {
+            "report_id": "MR-CS-GD-07-20260714",
+            "lab": "Yuebei Quarantine Laboratory",
+            "method": "combined_mite_wash_vsh_hygienic",
+            "tested_at_utc": "2026-07-14T10:00:00Z",
+            "verification_status": "verified",
+            "varroa_mite_load_pct": 0.35,
+            "vsh_score": 0.88,
+            "hygienic_removal_pct": 91.0,
+            "report_hash": "sha256:b2ede4a8189d2f0c928c3c46462baf26fa6d6b2223173215128da23d3a6ea53a"
+          }
+        },
+        {
+          "lot_id": "CS-CQ-08",
+          "yard_id": "YARD-CS-CQ-08",
+          "yard_name": "Wushan Gorge Heat-Zone Cold Yard",
+          "yard_region": "CN-CQ-08",
+          "subspecies": "carniolan",
+          "mating_line": "controlled_drone_yard",
+          "trait_tokens": [
+            "carniolan",
+            "nectar",
+            "forage",
+            "docile",
+            "comb"
+          ],
+          "climate_vector": [
+            0.85,
+            0.76,
+            0.79,
+            0.3
+          ],
+          "max_safe_temp_c": 34.0,
+          "yard_ambient_c": 37.8,
+          "queen_age_days": 22,
+          "available_cages": 11,
+          "transit_base_hours": 30.0,
+          "varroa_mite_load_pct": 1.1,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-CQ-08-202607",
+            "issuer": "Chongqing Apiculture Research Institute",
+            "issued_at_utc": "2026-07-02T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CCQ-F01",
+                "sire_ref": "MOUNTAIN-DRONE-CQ-08",
+                "record_ref": "PED-REC-CCQ-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CCQ-F02",
+                "dam_id": "Q-CCQ-F01",
+                "sire_ref": "MOUNTAIN-DRONE-CQ-08",
+                "record_ref": "PED-REC-CCQ-F02"
+              }
+            ],
+            "certificate_hash": "54e9492e7e144084b97b5bbe6daaadb686f1e5c0e832caca990f774589afcb74"
+          },
+          "mite_recheck_evidence": {
+            "report_id": "MR-CS-CQ-08-20260715",
+            "lab": "Wushan Gorge Veterinary Lab",
+            "method": "mite_wash_hygienic_brood",
+            "tested_at_utc": "2026-07-15T09:00:00Z",
+            "verification_status": "verified",
+            "varroa_mite_load_pct": 0.5,
+            "hygienic_removal_pct": 85.0,
+            "report_hash": "sha256:0848473e10b36aac76865f99ad25edb3b9a1e317da7b8863e14d35007436e5d0"
+          }
+        },
+        {
+          "lot_id": "CS-HN-09",
+          "yard_id": "YARD-CS-HN-09",
+          "yard_name": "Southern Hunan Quarantine-Zone Cold Yard",
+          "yard_region": "CN-HN-14",
+          "subspecies": "italian",
+          "mating_line": "controlled_drone_yard",
+          "trait_tokens": [
+            "italian",
+            "nectar",
+            "hygienic",
+            "varroa",
+            "pollen"
+          ],
+          "climate_vector": [
+            0.7,
+            0.72,
+            0.8,
+            0.4
+          ],
+          "max_safe_temp_c": 36.5,
+          "yard_ambient_c": 30.0,
+          "queen_age_days": 18,
+          "available_cages": 13,
+          "transit_base_hours": 27.0,
+          "varroa_mite_load_pct": 0.9,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-HN-09-202607",
+            "issuer": "Hunan Apiculture Breeding Station",
+            "issued_at_utc": "2026-07-01T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CHN-F01",
+                "sire_ref": "CONTROLLED-DYARD-HN-14",
+                "record_ref": "PED-REC-CHN-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CHN-F02",
+                "dam_id": "Q-CHN-F01",
+                "sire_ref": "CONTROLLED-DYARD-HN-14",
+                "record_ref": "PED-REC-CHN-F02"
+              },
+              {
+                "generation": 3,
+                "queen_id": "Q-CHN-F03",
+                "dam_id": "Q-CHN-F02",
+                "sire_ref": "CONTROLLED-DYARD-HN-14",
+                "record_ref": "PED-REC-CHN-F03"
+              }
+            ],
+            "certificate_hash": "9cb28a41f5af2ee2de0a927c5cf9a916785543e2e7c18234673eed5a008e9013"
+          },
+          "mite_recheck_evidence": {
+            "report_id": "MR-CS-HN-09-20260713",
+            "lab": "Southern Hunan Quarantine Lab",
+            "method": "mite_wash_vsh_assay",
+            "tested_at_utc": "2026-07-13T14:00:00Z",
+            "verification_status": "verified",
+            "varroa_mite_load_pct": 0.42,
+            "vsh_score": 0.79,
+            "hygienic_removal_pct": 87.0,
+            "report_hash": "sha256:33e077decb6663553a0cebe4ec43e7f72fb83f379b27d8a1092d6eaa8ab3e37d"
+          }
+        },
+        {
+          "lot_id": "CS-FJ-10",
+          "yard_id": "YARD-CS-FJ-10",
+          "yard_name": "Fuzhou Cold-Start Subtropical Yard",
+          "yard_region": "CN-FJ-08",
+          "subspecies": "italian",
+          "mating_line": "island_isolated",
+          "trait_tokens": [
+            "italian",
+            "nectar",
+            "forage",
+            "hygienic",
+            "docile"
+          ],
+          "climate_vector": [
+            0.74,
+            0.8,
+            0.82,
+            0.3
+          ],
+          "max_safe_temp_c": 37.0,
+          "yard_ambient_c": 28.5,
+          "queen_age_days": 15,
+          "available_cages": 9,
+          "transit_base_hours": 20.0,
+          "varroa_mite_load_pct": 0.6,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-FJ-10-202605",
+            "issuer": "Fujian Apiculture Technology Extension Station",
+            "issued_at_utc": "2026-05-10T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CFJ-F01",
+                "sire_ref": "MOUNTAIN-DRONE-FJ-08",
+                "record_ref": "PED-REC-CFJ-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CFJ-F02",
+                "dam_id": "Q-CFJ-F01",
+                "sire_ref": "MOUNTAIN-DRONE-FJ-08",
+                "record_ref": "PED-REC-CFJ-F02"
+              }
+            ],
+            "certificate_hash": "8a9b6244e1e1a485f90701c63fb39c4d8297f3133b41d62aad2c3cb92af10d9e"
+          },
+          "mite_recheck_evidence": {
+            "report_id": "MR-CS-FJ-10-20260520",
+            "lab": "Fuzhou Animal Health Inspection Lab",
+            "method": "mite_wash_hygienic_brood",
+            "tested_at_utc": "2026-05-20T10:00:00Z",
+            "verification_status": "verified",
+            "varroa_mite_load_pct": 0.5,
+            "hygienic_removal_pct": 88.0,
+            "report_hash": "sha256:c4e34a6fe583f9a0f69b23fd6559cf016bd8ed0a1062e80b9c297718f5e7915b"
+          }
+        },
+        {
+          "lot_id": "CS-SD-11",
+          "yard_id": "YARD-CS-SD-11",
+          "yard_name": "Jinan Cold-Start North China Yard",
+          "yard_region": "CN-SD-02",
+          "subspecies": "carniolan",
+          "mating_line": "mountain_open",
+          "trait_tokens": [
+            "carniolan",
+            "winter",
+            "forage",
+            "docile",
+            "brood"
+          ],
+          "climate_vector": [
+            0.5,
+            0.6,
+            0.8,
+            0.7
+          ],
+          "max_safe_temp_c": 35.5,
+          "yard_ambient_c": 25.0,
+          "queen_age_days": 17,
+          "available_cages": 10,
+          "transit_base_hours": 30.0,
+          "varroa_mite_load_pct": 1.6,
+          "historical_propensity": 0.5,
+          "historical_acceptance_rate": 0.0,
+          "base_quality_prior": 0.5,
+          "mailing_history_count": 0,
+          "pedigree_evidence": {
+            "certificate_id": "PED-CS-SD-11-202607",
+            "issuer": "Shandong Bee Industry Association",
+            "issued_at_utc": "2026-07-06T00:00:00Z",
+            "verification_status": "verified",
+            "lineage_chain": [
+              {
+                "generation": 1,
+                "queen_id": "Q-CSD-F01",
+                "sire_ref": "CONTROLLED-DYARD-SD-02",
+                "record_ref": "PED-REC-CSD-F01"
+              },
+              {
+                "generation": 2,
+                "queen_id": "Q-CSD-F02",
+                "dam_id": "Q-CSD-F01",
+                "sire_ref": "CONTROLLED-DYARD-SD-02",
+                "record_ref": "PED-REC-CSD-F02"
+              }
+            ],
+            "certificate_hash": "5095e0c487a9fb28b4cff52786dfc575109541592d39564f4f5e12797961fb11"
+          },
+          "mite_recheck_evidence": {
+            "report_id": "MR-CS-SD-11-20260716",
+            "lab": "Jinan Veterinary Quarantine Lab",
+            "method": "mite_wash",
+            "tested_at_utc": "2026-07-16T08:30:00Z",
+            "verification_status": "verified",
+            "varroa_mite_load_pct": 1.6,
+            "report_hash": "sha256:db80ba8f798859e37458c4f92d76ba49cdfb346469e11cd6c7fabc221085d3e9"
+          }
+        }
+      ]
+    }
+  ]
+}

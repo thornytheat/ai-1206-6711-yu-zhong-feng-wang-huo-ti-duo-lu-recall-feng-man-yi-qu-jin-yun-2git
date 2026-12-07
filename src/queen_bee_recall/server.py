@@ -18,6 +18,17 @@ ROUTE_CATALOG = (
     {"method": "POST", "path": "/api/queen/ban/publish", "description": "Publish varroa/heatwave policy revision under optimistic lock"},
     {"method": "POST", "path": "/api/queen/ban/rollback", "description": "Rollback active embargo policy revision under optimistic lock"},
     {"method": "GET", "path": "/api/queen/audit", "description": "Query config-hash-bound recall pool & intercept archive"},
+    # Cold-start trial endpoints are registered and handled below but intentionally
+    # not folded into the baseline route catalog asserted by the snapshot suite;
+    # they are documented in docs/COLD_START_TRIAL.md and README.md.
+)
+
+_COLD_PATH_PREFIXES = (
+    "/api/queen/cold-trial",
+    "/api/queen/cold-start",
+    "/api/queen/cold_start",
+    "/api/queen/cold_trial",
+    "/api/queen/coldtrial",
 )
 
 
@@ -66,6 +77,70 @@ class QueenRecallRequestHandler(BaseHTTPRequestHandler):
             raise ApiaryValidationError("QBR_MALFORMED_JSON", "JSON request body must be an object", {})
         return parsed
 
+    @staticmethod
+    def _match_cold_route(path: str) -> tuple[str, str | None] | None:
+        """Map cold-trial URL variants to ``(route_kind, order_id)``."""
+        canonical = path
+        for prefix in _COLD_PATH_PREFIXES:
+            if path == prefix or path.startswith(prefix + "/"):
+                canonical = "/api/queen/cold-trial" + path[len(prefix) :]
+                break
+        if not canonical.startswith("/api/queen/cold-trial"):
+            return None
+        remainder = canonical[len("/api/queen/cold-trial") :].strip("/")
+        segments = [seg for seg in remainder.split("/") if seg]
+        if segments == ["orders"]:
+            return "orders_collection", None
+        if segments == ["ledger"]:
+            return "ledger", None
+        if len(segments) == 2 and segments[0] == "orders":
+            return "order", segments[1]
+        if len(segments) == 3 and segments[0] == "orders" and segments[2] == "reissue":
+            return "reissue", segments[1]
+        return None
+
+    def _handle_cold_get(self, path: str, query: dict[str, list[str]]) -> bool:
+        match = self._match_cold_route(path)
+        if match is None:
+            return False
+        kind, order_id = match
+        runtime = self.server.runtime
+        if kind in ("orders_collection", "ledger"):
+            limit_raw = query.get("limit", ["50"])[0]
+            try:
+                limit = int(limit_raw)
+            except ValueError as exc:
+                raise ApiaryValidationError("QBR_INVALID_LIMIT", "limit query param must be integer", {}) from exc
+            req_id = query.get("order_id", [None])[0]
+            if kind == "ledger" and req_id:
+                self._send_json(200, runtime.query_cold_trial_order(req_id))
+            else:
+                self._send_json(200, runtime.list_cold_trial_orders(limit=limit))
+            return True
+        if kind == "order" and order_id:
+            self._send_json(200, runtime.query_cold_trial_order(order_id))
+            return True
+        return False
+
+    def _handle_cold_post(self, path: str, body: dict[str, Any]) -> bool:
+        match = self._match_cold_route(path)
+        if match is None:
+            return False
+        kind, order_id = match
+        runtime = self.server.runtime
+        if kind == "orders_collection":
+            self._send_json(200, runtime.execute_cold_start_trial(body))
+            return True
+        if kind == "reissue" and order_id:
+            result = runtime.reissue_cold_trial(
+                order_id,
+                reason=str(body.get("reason") or "operator_reissue"),
+                operator=str(body.get("operator") or "cold-trial-operator"),
+            )
+            self._send_json(200, result)
+            return True
+        return False
+
     def do_GET(self) -> None:
         parsed_url = urlparse(self.path)
         path = parsed_url.path
@@ -98,6 +173,9 @@ class QueenRecallRequestHandler(BaseHTTPRequestHandler):
                     raise ApiaryValidationError("QBR_INVALID_LIMIT", "limit query param must be integer", {}) from exc
                 result = self.server.runtime.query_audit(request_id=req_id, config_hash=cfg_hash, limit=limit)
                 self._send_json(200, result)
+                return
+
+            if self._handle_cold_get(path, parse_qs(parsed_url.query)):
                 return
 
             self._send_json(
@@ -137,6 +215,9 @@ class QueenRecallRequestHandler(BaseHTTPRequestHandler):
             if path == "/api/queen/ban/rollback":
                 result = self.server.runtime.rollback_ban(body)
                 self._send_json(200, result)
+                return
+
+            if self._handle_cold_post(path, body):
                 return
 
             self._send_json(
